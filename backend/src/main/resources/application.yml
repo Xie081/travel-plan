@@ -1,12 +1,17 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/travel_planner}
-    username: ${SPRING_DATASOURCE_USERNAME:travel_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:travel_pass}
+    # Railway PostgreSQL 插件使用 DATABASE_URL
+    # 本地开发回退到默认值
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:travel_planner}?sslmode=require}
+    username: ${SPRING_DATASOURCE_USERNAME:${PGUSER:travel_user}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${PGPASSWORD:travel_pass}}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
 
   jpa:
     hibernate:
@@ -38,6 +43,8 @@ spring:
           max-tokens: 4096
 
 app:
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:3000,http://localhost:5173}
   jwt:
     secret: ${JWT_SECRET:VGhpcyBpcyBhIHNlY3JldCBrZXkgZm9yIEpXVCB0b2tlbiBnZW5lcmF0aW9uIGluIHRyYXZlbCBwbGFubmVyIGFwcGxpY2F0aW9u}
     expiration-ms: 86400000

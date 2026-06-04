@@ -1,7 +1,11 @@
 import axios from 'axios'
 
+// Vercel 部署：通过 VITE_API_URL 环境变量指定后端地址
+// 本地开发：回退到 '/api' 由 Vite proxy 代理到后端
+const BASE_URL = import.meta.env.VITE_API_URL || '/api'
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
 })
 
