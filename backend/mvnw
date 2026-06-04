@@ -1,0 +1,19 @@
+#!/bin/sh
+# Maven wrapper - downloads and runs Maven
+MAVEN_VERSION=3.9.9
+MAVEN_HOME="$HOME/.m2/wrapper/apache-maven-$MAVEN_VERSION"
+
+if [ ! -d "$MAVEN_HOME" ]; then
+  echo "Downloading Maven $MAVEN_VERSION..."
+  mkdir -p "$HOME/.m2/wrapper"
+  MAVEN_URL="https://dlcdn.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip"
+  if command -v curl > /dev/null; then
+    curl -fsSL "$MAVEN_URL" -o /tmp/maven.zip
+  elif command -v wget > /dev/null; then
+    wget -q "$MAVEN_URL" -O /tmp/maven.zip
+  fi
+  unzip -q /tmp/maven.zip -d "$HOME/.m2/wrapper"
+  rm /tmp/maven.zip
+fi
+
+exec "$MAVEN_HOME/bin/mvn" "$@"
